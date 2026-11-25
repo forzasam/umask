@@ -182,3 +182,46 @@ code { padding: 2px 5px; border-radius: 4px; color: var(--lavender-light); backg
 #site-toast { position: fixed; z-index: 100; bottom: 24px; left: 50%; transform: translateX(-50%); max-width: min(92vw, 420px); padding: 13px 19px; background: #211d30; color: var(--ink); border: 1px solid #5b5078; border-radius: 8px; box-shadow: 0 12px 35px rgba(0,0,0,.3); font-size: 14px; line-height: 1.5; text-align: center; animation: feedback-in .2s ease-out both; }
 #site-toast.is-hiding { opacity: 0; transition: opacity .2s ease-out; }
 @media (prefers-reduced-motion: reduce) { #site-toast { animation: none; } #site-toast.is-hiding { transition: none; } }
+
+
+/* Documentation */
+.navlinks [aria-current="page"] { color: var(--ink); }
+.docs-shell { display: grid; grid-template-columns: 215px minmax(0,1fr); gap: clamp(40px,7vw,110px); padding-top: 78px; padding-bottom: 116px; }
+.docs-sidebar { position: sticky; top: 30px; align-self: start; display: grid; gap: 4px; border-left: 1px solid var(--border); padding: 9px 0 0 18px; }
+.docs-sidebar-label, .docs-eyebrow, .docs-section-no { color: var(--lavender); font-size: 11px; letter-spacing: .14em; font-weight: 700; }
+.docs-sidebar-label { margin-bottom: 15px; }
+.docs-sidebar a { padding: 7px 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.docs-sidebar a:hover { color: #fff; }
+.docs-main { min-width: 0; max-width: 760px; }
+.docs-heading { padding: 0 0 64px; }
+.docs-heading h1 { font-size: clamp(48px,6vw,78px); line-height: 1.1; font-weight: 630; letter-spacing: -.055em; margin: 18px 0 20px; }
+.docs-dot { color: var(--lavender); }
+.docs-heading > p { color: #c6c0d2; font-size: 17px; max-width: 660px; line-height: 1.8; }
+.docs-meta { display: flex; gap: 12px; color: #9891a8; font-size: 12px; margin-top: 25px; flex-wrap: wrap; }
+.docs-section { scroll-margin-top: 36px; border-top: 1px solid var(--border); padding-top: 48px; margin-bottom: 69px; }
+.docs-section-top { margin-bottom: 27px; }
+.docs-section-top h2 { margin-top: 13px; font-size: clamp(31px,3.2vw,42px); }
+.docs-section-top > p { margin-top: 13px; color: var(--muted); max-width: 590px; font-size: 15px; line-height: 1.8; }
+.docs-steps { list-style: none; margin: 0; padding: 0; }
+.docs-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--border-soft); }
+.docs-steps li > span { font-size: 13px; color: var(--lavender); font-weight: 700; }
+.docs-steps strong { font-size: 16px; }
+.docs-steps p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-top: 5px; }
+.docs-note { background: #171521; border: 1px solid var(--border); border-radius: 8px; padding: 16px 19px; color: var(--muted); font-size: 13px; line-height: 1.8; margin-top: 23px; }
+.docs-note strong { color: var(--ink); }
+.docs-command { padding: 23px 0 26px; border-top: 1px solid var(--border-soft); }
+.docs-command-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.docs-command-title code { font-size: 18px; font-weight: 650; padding: 6px 11px; border: 1px solid #39334f; background: #211e2d; border-radius: 6px; }
+.docs-command-title span { color: #a9a2b6; font-size: 13px; }
+.docs-command > p { color: #c1bbcf; font-size: 14px; line-height: 1.85; }
+.docs-example { background: #14131d; border: 1px solid var(--border-soft); border-radius: 8px; color: #bbb4c9; padding: 15px 18px; font-size: 13px; margin-top: 16px; line-height: 2.1; overflow-wrap: anywhere; }
+.docs-example code { background: none; padding: 0; color: var(--lavender-light); }
+.docs-example-help { margin-left: 14px; color: #918b9e; font-size: 12px; }
+.docs-faq details { padding: 18px 0 20px; border-top: 1px solid var(--border-soft); }
+.docs-faq summary { font-weight: 600; font-size: 15px; cursor: pointer; padding-right: 15px; }
+.docs-faq details p { color: var(--muted); font-size: 14px; line-height: 1.85; padding: 13px 0 2px; }
+.docs-end { border: 1px solid #413953; background: #171420; border-radius: 11px; padding: 29px; display: flex; align-items: center; justify-content: space-between; gap: 27px; margin-top: 20px; }
+.docs-end h2 { font-size: 23px; }
+.docs-end p { font-size: 13px; color: var(--muted); margin-top: 7px; line-height: 1.75; }
+@media (max-width: 920px) { .docs-shell { grid-template-columns: 1fr; padding-top: 47px; gap: 22px; } .docs-sidebar { position: static; display: flex; flex-wrap: wrap; border: 0; border-bottom: 1px solid var(--border); padding: 0 0 15px; gap: 7px 19px; } .docs-sidebar-label { display: none; } .docs-heading { padding-bottom: 48px; } }
+@media (max-width: 570px) { .docs-heading h1 { font-size: 48px; } .docs-sidebar a { font-size: 12px; } .docs-section { padding-top: 36px; margin-bottom: 50px; } .docs-end { flex-direction: column; align-items: stretch; } .docs-end .btn { white-space: normal; } .docs-example-help { display: block; margin: -4px 0 5px; } }

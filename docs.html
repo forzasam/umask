@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090910">
+  <meta name="description" content="The official umask command reference: server setup, role configuration, issuing credentials, authentication, status, and troubleshooting.">
+  <title>Documentation — umask</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/config.js" defer></script><script src="/site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navrow">
+      <a class="brand" href="/" aria-label="umask home"><img src="/assets/umask-wordmark.webp" alt="umask" width="126" height="40"></a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#permissions">Permissions</a>
+        <a href="/docs.html" aria-current="page">Documentation</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-small btn-quiet" data-link="support" href="/#contact">Join support server <span class="btn-arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn-small btn-primary" data-link="install" href="/#install">Add to Discord <span class="btn-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+  <main class="container docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation sections">
+      <p class="docs-sidebar-label">ON THIS PAGE</p>
+      <a href="#getting-started">Getting started</a>
+      <a href="#owners">Server owner commands</a>
+      <a href="#staff">Staff commands</a>
+      <a href="#general">General commands</a>
+      <a href="#common-questions">Common questions</a>
+    </aside>
+    <div class="docs-main">
+      <div class="docs-heading">
+        <span class="docs-eyebrow">UMASK / REFERENCE</span>
+        <h1>Documentation<span class="docs-dot">.</span></h1>
+        <p>Everything you need to configure umask, issue credentials, and use temporary elevated permissions. No dashboard or complicated setup required.</p>
+        <div class="docs-meta"><span>11 public commands</span><span>·</span><span>Setup, authentication &amp; management</span></div>
+      </div>
+      <section class="docs-section" id="getting-started">
+        <div class="docs-section-top"><span class="docs-section-no">01 / GET STARTED</span><h2>Set up in minutes.</h2><p>Server owners configure the roles once. Staff then authenticate whenever they need elevated access.</p></div>
+        <ol class="docs-steps">
+          <li><span>01</span><div><strong>Prepare your roles</strong><p>Create a permanent staff role (without protected permissions) and one or more roles for temporary access. Give umask <code>Manage Roles</code> and place its bot role above every managed elevated role.</p></div></li>
+          <li><span>02</span><div><strong>Configure umask</strong><p>The server owner runs <code>/setup</code> to select the staff role, elevated role(s), maximum session duration, and optional shutdown notification channel.</p></div></li>
+          <li><span>03</span><div><strong>Issue a code</strong><p>Assign the ordinary staff role, then run <code>/issue</code> for each staff member. If more than one elevated role is configured, choose the role linked to that member’s code.</p></div></li>
+          <li><span>04</span><div><strong>Authenticate</strong><p>Staff collect their private ten-word phrase with <code>/receive</code>, then use <code>/authenticate</code> when they need the role. It is removed when they sign out or the session expires.</p></div></li>
+        </ol>
+        <p class="docs-note"><strong>Important:</strong> The permanent staff role and the temporary elevated role must be different. umask does not create roles or edit their permissions.</p>
+      </section>
+      <section class="docs-section" id="owners">
+        <div class="docs-section-top"><span class="docs-section-no">02 / SERVER OWNER</span><h2>Manage access.</h2><p>These commands are restricted to the actual Discord server owner, not simply users with the Administrator permission.</p></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/setup</code><span>Configure your server</span></div><p>Open the setup form to choose the permanent staff role, one or more temporary elevated roles, a maximum session duration, and an optional shutdown notification channel. Run it again to update your settings.</p><div class="docs-example">Select roles → maximum session length → Save setup</div></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/issue</code><span>Issue a private credential</span></div><p>Issue a ten-word code to a staff member. Each person has one code linked to one elevated role. With only one elevated role configured, the role option can be omitted; with multiple, it is required. Issuing another code to the same person asks for confirmation, invalidates their old phrase, and ends their active session.</p><div class="docs-example"><code>/issue member:@Alice</code><br><code>/issue member:@Bob role:@ModPerms</code></div></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/revoke</code><span>Withdraw access</span></div><p>Revoke a member’s credential and end their active session, removing the tracked elevated role. Removing their permanent staff role also withdraws their access.</p><div class="docs-example"><code>/revoke user:@Alice</code></div></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/status</code><span>Owner dashboard</span></div><p>Review the configured roles, issued credentials, current sessions, and recent authentication history. The owner sees management information; other staff see only their own access status.</p></div>
+      </section>
+      <section class="docs-section" id="staff">
+        <div class="docs-section-top"><span class="docs-section-no">03 / STAFF</span><h2>Access when needed.</h2><p>Once a server owner issues you a code, these are the commands you’ll use day to day.</p></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/receive</code><span>Collect your code</span></div><p>Privately collect your issued ten-word authentication phrase. You must collect it within 15 minutes of issuance and keep it somewhere secure, ideally outside the Discord account it protects. If the collection window expires, ask the owner to issue a replacement.</p></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/authenticate</code><span>Start a session</span></div><p>Enter your phrase in the private authentication form to receive your assigned elevated role. You can optionally specify a duration in minutes, from 5 minutes up to the maximum set by the owner. Leave it blank to use that maximum.</p><div class="docs-example"><code>/authenticate</code><span class="docs-example-help">Use the owner’s maximum</span><br><code>/authenticate duration_minutes:30</code><span class="docs-example-help">Request 30 minutes</span></div></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/signout</code><span>End a session</span></div><p>End your session early and have umask remove your temporary elevated role. Your code remains valid for future sign-ins unless the owner revokes or replaces it.</p></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/status</code><span>Check your access</span></div><p>Privately check whether you have a credential, which elevated role it is associated with, and whether you have an active session.</p></div>
+      </section>
+      <section class="docs-section" id="general">
+        <div class="docs-section-top"><span class="docs-section-no">04 / GENERAL</span><h2>Help &amp; connection.</h2><p>These commands are available without owner-only access.</p></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/help</code><span>Quick-start guidance</span></div><p>See a short overview of the setup, code issuance, authentication, and sign-out workflow directly in Discord.</p></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/support</code><span>Contact us</span></div><p>Get the support server invitation and support email for setup questions, feedback, or bug reports.</p></div>
+        <div class="docs-command"><div class="docs-command-title"><code>/ping</code><span>Check connectivity</span></div><p>Ask umask to report its current Discord gateway latency.</p></div>
+      </section>
+      <section class="docs-section" id="common-questions">
+        <div class="docs-section-top"><span class="docs-section-no">05 / GOOD TO KNOW</span><h2>Common questions.</h2></div>
+        <div class="docs-faq"><details><summary>Can umask manage more than one elevated role?</summary><p>Yes. Select multiple elevated roles during <code>/setup</code>. When issuing a code, select the role the member is authorised to receive. Each staff member still has one code and one associated elevated role, so their authentication process doesn’t change.</p></details>
+        <details><summary>Can I change a staff member’s elevated role?</summary><p>Yes. Run <code>/issue</code> for that member and select the new role. Confirm the replacement when prompted. Their old code is invalidated, any active session is ended, and they must run <code>/receive</code> again to collect the new phrase.</p></details>
+        <details><summary>Does umask need Administrator or Manage Roles on the protected role?</summary><p>No. The bot itself needs <strong>Manage Roles</strong> and a role placed above the roles it manages. Protected elevated roles containing <strong>Administrator</strong> or <strong>Manage Roles</strong> are not supported. The protected role doesn't have to grant a particular moderation permission.</p></details>
+        <details><summary>What if the bot goes offline?</summary><p>Discord does not automatically remove roles when a bot goes offline. umask checks and reconciles expired sessions when service resumes, but elevated permissions may remain assigned longer than intended during an outage.</p></details>
+        <details><summary>Is this a substitute for securing Discord accounts?</summary><p>No. umask reduces the time that powerful roles are assigned, but it cannot prevent misuse during an active session or protect a phrase that has been stolen. Staff should still use strong account security and store credentials safely.</p></details></div>
+      </section>
+      <div class="docs-end"><div><h2>Need a hand?</h2><p>Questions, bug reports or feature suggestions? Our support server is the best place to reach us.</p></div><a class="btn btn-primary" data-link="support" href="/#contact">Join support server <span class="btn-arrow" aria-hidden="true">↗</span></a></div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><a href="/" aria-label="umask home"><img src="/assets/umask-wordmark.webp" alt="umask" width="108" height="34"></a><p>© <span data-year>2026</span> umask.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="/docs.html">Documentation</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/data-request.html">Data requests</a><a data-link="support" href="/#contact">Support server <span aria-hidden="true">↗</span></a></nav></div></footer>
+</body></html>

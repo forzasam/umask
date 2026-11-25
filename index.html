@@ -18,6 +18,7 @@
       <nav class="navlinks" aria-label="Main navigation">
         <a href="#how-it-works">How it works</a>
         <a href="#permissions">Permissions</a>
+        <a href="/docs.html">Documentation</a>
       </nav>
       <div class="nav-actions">
         <a class="btn btn-small btn-quiet" data-link="support" href="#contact">Join support server <span class="btn-arrow" aria-hidden="true">↗</span></a>
@@ -30,7 +31,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <h1 id="hero-title">Elevated permissions for Discord staff. <span>Only when needed.</span></h1>
-        <p class="hero-copy">umask gives staff the elevated role you choose after they authenticate, then removes it when their session ends. You remain in control of the role and its permissions.</p>
+        <p class="hero-copy">umask gives staff their assigned elevated role after they authenticate, then removes it when their session ends. You remain in control of the role and its permissions.</p>
         <div class="hero-buttons">
           <a class="btn btn-primary btn-large" data-link="install" href="#install">Add to Discord <span class="btn-arrow" aria-hidden="true">↗</span></a>
           <a class="btn btn-quiet btn-large" data-link="support" href="#contact">Join support server <span class="btn-arrow" aria-hidden="true">↗</span></a>
@@ -49,14 +50,14 @@
             <span class="instruction-number" aria-hidden="true">1</span>
             <div>
               <h3>Choose the roles</h3>
-              <p>The server owner uses <code>/setup</code> to select the permanent staff role and the elevated role.</p>
+              <p>The server owner uses <code>/setup</code> to select the permanent staff role and one or more elevated roles.</p>
             </div>
           </li>
           <li class="instruction">
             <span class="instruction-number" aria-hidden="true">2</span>
             <div>
               <h3>Issue a private code</h3>
-              <p>The owner runs <code>/issue</code>. Each staff member collects their phrase using <code>/receive</code> and stores it securely.</p>
+              <p>The owner runs <code>/issue</code> to assign one elevated role to each staff member. Staff collect their phrases with <code>/receive</code> and store them securely.</p>
             </div>
           </li>
           <li class="instruction">
@@ -80,14 +81,14 @@
           <dl class="requirement-rows">
             <div class="requirement-row">
               <dt>Manage Roles</dt>
-              <dd>Allows umask to grant and remove your elevated role.</dd>
+              <dd>Allows umask to grant and remove your chosen elevated roles.</dd>
             </div>
             <div class="requirement-row">
               <dt>A higher role position</dt>
-              <dd>Place the umask bot role directly above the elevated role in Discord's role list.</dd>
+              <dd>Place the umask bot role above all elevated roles it manages, as close to them as possible in Discord's role list.</dd>
             </div>
           </dl>
-          <p class="requirements-note">umask doesn't need Administrator, access to message content, or the permissions contained in the elevated role. NOTE: The elevated role cannot have the Administrator or the Manage Roles permissions.</p>
+          <p class="requirements-note">umask doesn't need Administrator, access to message content, or the permissions contained in the elevated roles. Managed elevated roles cannot include Administrator or Manage Roles.</p>
         </div>
       </div>
     </section>
@@ -104,6 +105,7 @@
     <div class="container footer-inner">
       <div class="footer-brand"><a href="/" aria-label="umask home"><img src="/assets/umask-wordmark.webp" alt="umask" width="108" height="34"></a><p>© <span data-year>2026</span> umask.</p></div>
       <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/docs.html">Documentation</a>
         <a href="/terms.html">Terms</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/data-request.html">Data requests</a>
