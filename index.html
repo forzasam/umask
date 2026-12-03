@@ -31,8 +31,7 @@
     <section class="product-intro" aria-labelledby="hero-title">
       <div class="container intro-grid">
         <div class="intro-content">
-          <p class="eyebrow"><span class="eyebrow-line"></span> Discord staff security, simplified</p>
-          <h1 id="hero-title">Powerful permissions.<br><span>Not permanent access.</span></h1>
+          <h1 id="hero-title" class="intro-logo"><img src="/assets/umask-mark.webp" alt="umask" width="164" height="184"></h1>
           <p class="intro-lead">If a staff account is compromised, the attacker inherits its permissions. umask reduces that risk by giving staff their elevated role only after they authenticate, and removing it when the session ends.</p>
           <div class="intro-actions">
             <a class="btn btn-primary" data-link="install" href="#install">Add umask to Discord <span class="btn-arrow" aria-hidden="true">↗</span></a>
@@ -41,7 +40,7 @@
           <p class="intro-footnote">Free core security · Source-available · Built around least privilege</p>
         </div>
         <div class="lifecycle-panel" aria-label="How temporary permissions work">
-          <div class="panel-top"><span class="panel-label">PERMISSION LIFECYCLE</span><span class="panel-indicator"><i></i> umask</span></div>
+          <div class="panel-top"><span class="panel-label">PERMISSION LIFECYCLE</span></div>
           <div class="lifecycle-content">
             <div class="lifecycle-row"><div class="step-marker">01</div><div class="step-text"><strong>Staff account</strong><span>Elevated permissions inactive</span></div><span class="state-tag state-idle">Restricted</span></div>
             <div class="lifecycle-connector" aria-hidden="true"><span></span><span>Authenticate</span></div>

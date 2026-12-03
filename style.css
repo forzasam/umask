@@ -230,10 +230,8 @@ code { padding: 2px 5px; border-radius: 4px; color: var(--lavender-light); backg
 .product-intro { border-bottom: 1px solid var(--border); }
 .intro-grid { display: grid; grid-template-columns: minmax(0,1.03fr) minmax(380px,.97fr); gap: clamp(50px,6.3vw,100px); align-items: center; padding-block: clamp(66px,7.5vw,108px) clamp(78px,8vw,112px); }
 .intro-content { min-width: 0; }
-.eyebrow { display: flex; gap: 12px; align-items: center; margin-bottom: 25px; text-transform: uppercase; color: #bdb1f3; font-size: 11px; font-weight: 750; letter-spacing: .13em; }
-.eyebrow-line { display: inline-block; width: 20px; height: 2px; background: var(--lavender); }
-.intro-content h1 { font-size: clamp(43px,4.25vw,65px); line-height: 1.105; letter-spacing: -.051em; font-weight: 640; text-wrap: balance; }
-.intro-content h1 span { color: #b5a8e7; }
+.intro-logo { margin: 0; line-height: 0; }
+.intro-logo img { display: block; width: clamp(126px, 12vw, 164px); height: auto; }
 .intro-lead { margin-top: 25px; max-width: 555px; font-size: 17px; line-height: 1.8; color: #c1bdcf; }
 .intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; margin-top: 30px; }
 .intro-actions .btn { padding: 14px 20px; }
@@ -244,8 +242,6 @@ code { padding: 2px 5px; border-radius: 4px; color: var(--lavender-light); backg
 .lifecycle-panel { min-width: 0; border: 1px solid #363141; border-radius: 13px; background: #111019; box-shadow: 0 25px 65px rgba(0,0,0,.13); overflow: hidden; }
 .panel-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 21px; border-bottom: 1px solid #302b39; gap: 8px; }
 .panel-label { font-size: 10px; letter-spacing: .12em; font-weight: 700; color: #aaa4b9; }
-.panel-indicator { display: inline-flex; gap: 8px; align-items: center; color: #c9c3d4; font-size: 12px; }
-.panel-indicator i { width: 7px; height: 7px; display: inline-block; background: #9b8cda; border-radius: 50%; }
 .lifecycle-content { padding: 27px 20px; }
 .lifecycle-row { display: flex; align-items: center; gap: 13px; padding: 16px 15px; background: #171620; border: 1px solid #2b2934; border-radius: 8px; }
 .step-marker { font-size: 11px; font-weight: 700; color: #958ca8; flex: 0 0 22px; }
@@ -266,6 +262,6 @@ code { padding: 2px 5px; border-radius: 4px; color: var(--lavender-light); backg
 .value-strip-inner > span { font-size: 13px; color: #c7c2d3; padding: 4px 18px; border-left: 1px solid #332e3e; }
 .value-strip-inner > span:first-child { padding-left: 0; border-left: 0; }
 .value-strip-inner b { font-size: 11px; letter-spacing: .03em; color: #9285ce; margin-right: 13px; }
-@media (max-width: 1050px) { .intro-grid { grid-template-columns: 1fr 1fr; gap: 38px; } .intro-content h1 { font-size: clamp(40px,4.7vw,57px); } .state-tag { display: none; } }
-@media (max-width: 790px) { .intro-grid { grid-template-columns: 1fr; gap: 40px; padding-block: 65px 74px; } .intro-content h1 { font-size: clamp(43px,8vw,65px); } .lifecycle-panel { max-width: 630px; } .state-tag { display: inline-block; } }
-@media (max-width: 570px) { .intro-grid { padding-block: 52px 60px; gap: 34px; } .eyebrow { font-size: 10px; } .intro-content h1 { font-size: clamp(39px,10vw,52px); } .intro-lead { font-size: 15px; margin-top: 22px; } .intro-actions { gap: 16px; } .intro-actions .btn { width: 100%; } .intro-footnote { font-size: 11px; } .lifecycle-content { padding: 17px 12px; } .lifecycle-row { gap: 8px; padding: 13px 10px; } .state-tag { display: none; } .value-strip-inner { grid-template-columns: 1fr; gap: 0; padding-block: 8px; } .value-strip-inner > span { padding: 9px 0; border-left: 0; } }
+@media (max-width: 1050px) { .intro-grid { grid-template-columns: 1fr 1fr; gap: 38px; } .state-tag { display: none; } }
+@media (max-width: 790px) { .intro-grid { grid-template-columns: 1fr; gap: 40px; padding-block: 65px 74px; } .lifecycle-panel { max-width: 630px; } .state-tag { display: inline-block; } }
+@media (max-width: 570px) { .intro-grid { padding-block: 52px 60px; gap: 34px; } .intro-lead { font-size: 15px; margin-top: 22px; } .intro-actions { gap: 16px; } .intro-actions .btn { width: 100%; } .intro-footnote { font-size: 11px; } .lifecycle-content { padding: 17px 12px; } .lifecycle-row { gap: 8px; padding: 13px 10px; } .state-tag { display: none; } .value-strip-inner { grid-template-columns: 1fr; gap: 0; padding-block: 8px; } .value-strip-inner > span { padding: 9px 0; border-left: 0; } }
