@@ -228,11 +228,11 @@ code { padding: 2px 5px; border-radius: 4px; color: var(--lavender-light); backg
 
 /* Homepage redesign — product-led introduction */
 .product-intro { border-bottom: 1px solid var(--border); }
-.intro-grid { display: grid; grid-template-columns: minmax(0,1.03fr) minmax(380px,.97fr); gap: clamp(50px,6.3vw,100px); align-items: center; padding-block: clamp(66px,7.5vw,108px) clamp(78px,8vw,112px); }
+.intro-grid { display: grid; grid-template-columns: minmax(0,1.03fr) minmax(380px,.97fr); gap: clamp(50px,6.3vw,100px); align-items: center; padding-block: clamp(60px,6vw,88px) clamp(68px,6vw,88px); }
 .intro-content { min-width: 0; }
-.intro-logo { margin: 0; line-height: 0; }
-.intro-logo img { display: block; width: clamp(126px, 12vw, 164px); height: auto; }
-.intro-lead { margin-top: 25px; max-width: 555px; font-size: 17px; line-height: 1.8; color: #c1bdcf; }
+/* Understated, text-led introduction. No hero graphics or profile mockups. */
+.intro-heading { max-width: 520px; font-size: clamp(30px, 3.2vw, 43px); font-weight: 620; line-height: 1.2; letter-spacing: -.035em; text-wrap: balance; }
+.intro-lead { margin-top: 21px; max-width: 555px; font-size: 17px; line-height: 1.8; color: #c1bdcf; }
 .intro-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; margin-top: 30px; }
 .intro-actions .btn { padding: 14px 20px; }
 .intro-text-link { font-size: 14px; color: #e0dcf2; font-weight: 600; border-bottom: 1px solid #777088; padding: 5px 0; }
