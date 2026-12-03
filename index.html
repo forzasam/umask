@@ -28,16 +28,34 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-inner">
-        <h1 id="hero-title">Elevated permissions for Discord staff. <span>Only when needed.</span></h1>
-        <p class="hero-copy">umask gives staff their assigned elevated role after they authenticate, then removes it when their session ends. You remain in control of the role and its permissions.</p>
-        <div class="hero-buttons">
-          <a class="btn btn-primary btn-large" data-link="install" href="#install">Add to Discord <span class="btn-arrow" aria-hidden="true">↗</span></a>
-          <a class="btn btn-quiet btn-large" data-link="support" href="#contact">Join support server <span class="btn-arrow" aria-hidden="true">↗</span></a>
+    <section class="product-intro" aria-labelledby="hero-title">
+      <div class="container intro-grid">
+        <div class="intro-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Discord staff security, simplified</p>
+          <h1 id="hero-title">Powerful permissions.<br><span>Not permanent access.</span></h1>
+          <p class="intro-lead">If a staff account is compromised, the attacker inherits its permissions. umask reduces that risk by giving staff their elevated role only after they authenticate, and removing it when the session ends.</p>
+          <div class="intro-actions">
+            <a class="btn btn-primary" data-link="install" href="#install">Add umask to Discord <span class="btn-arrow" aria-hidden="true">↗</span></a>
+            <a class="intro-text-link" href="/docs.html">Read the documentation <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="intro-footnote">Free core security · Source-available · Built around least privilege</p>
+        </div>
+        <div class="lifecycle-panel" aria-label="How temporary permissions work">
+          <div class="panel-top"><span class="panel-label">PERMISSION LIFECYCLE</span><span class="panel-indicator"><i></i> umask</span></div>
+          <div class="lifecycle-content">
+            <div class="lifecycle-row"><div class="step-marker">01</div><div class="step-text"><strong>Staff account</strong><span>Elevated permissions inactive</span></div><span class="state-tag state-idle">Restricted</span></div>
+            <div class="lifecycle-connector" aria-hidden="true"><span></span><span>Authenticate</span></div>
+            <div class="lifecycle-row lifecycle-active"><div class="step-marker">02</div><div class="step-text"><strong>Elevated role assigned</strong><span>Only for the active session</span></div><span class="state-tag state-live">Temporary</span></div>
+            <div class="lifecycle-connector" aria-hidden="true"><span></span><span>Session ends</span></div>
+            <div class="lifecycle-row"><div class="step-marker">03</div><div class="step-text"><strong>Role removed</strong><span>Permissions return to normal</span></div><span class="state-tag state-idle">Restricted</span></div>
+          </div>
+          <p class="panel-bottom">Your existing roles. Your existing permissions. An extra layer of control.</p>
         </div>
       </div>
     </section>
+    <div class="value-strip" aria-label="umask principles">
+      <div class="container value-strip-inner"><span><b>01</b> Temporary access</span><span><b>02</b> Minimal bot permissions</span><span><b>03</b> Simple staff workflow</span></div>
+    </div>
 
     <section class="section" id="how-it-works" aria-labelledby="how-title">
       <div class="container content-layout">
